@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <title>Classroom Lost &amp; Found Board</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="board-shell">
+    <!-- Top Classroom Noticeboard Header / Menu -->
+    <header class="topbar" role="banner">
+      <div class="topbar-inner">
+        <div class="brand-area">
+          <div class="brand-badge" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2" />
+              <rect x="9" y="3" width="6" height="4" rx="1" />
+              <path d="M9 12h6" />
+              <path d="M9 16h4" />
+            </svg>
+          </div>
+          <div>
+            <p class="classroom-tag">Polaris Classroom Noticeboard • Anonymous &amp; Safe</p>
+            <h1>Virtual Lost &amp; Found Board</h1>
+          </div>
+        </div>
+
+        <nav class="topbar-actions" aria-label="Board actions">
+          <div class="stats-pills" aria-label="Board summary">
+            <span class="stat-pill stat-lost" id="statLost">0 Lost</span>
+            <span class="stat-pill stat-found" id="statFound">0 Found</span>
+          </div>
+          <button type="button" class="btn btn-secondary" id="openReturnedBtn">
+            <span class="btn-icon" aria-hidden="true">✓</span>
+            Returned (<span id="statReturned">0</span>)
+          </button>
+          <button type="button" class="btn btn-primary" id="openPostBtn">
+            <span class="btn-icon" aria-hidden="true">+</span>
+            Post Lost / Found
+          </button>
+          <button
+            type="button"
+            class="btn-theme-toggle"
+            id="themeToggleBtn"
+            aria-label="Switch to dark mode"
+            aria-pressed="false"
+            title="Light mode on (switch to dark)"
+          >
+            <!-- Sleeping Owl (shown in Light Mode) -->
+            <svg
+              class="owl-icon owl-sleeping"
+              viewBox="0 0 32 32"
+              width="32"
+              height="32"
+              fill="none"
+              stroke="#ffffff"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <!-- Ear tufts & head/body contour -->
+              <path d="M8 4.5 L11.5 6.8 Q16 5.8 20.5 6.8 L24 4.5" />
+              <path d="M8 4.5 C6.2 8 6.5 11.5 8 13.5 C5.8 17 6.3 23 10.5 26.4 C12.8 27.6 19.2 27.6 21.5 26.4 C25.7 23 26.2 17 24 13.5 C25.5 11.5 25.8 8 24 4.5" />
+              <!-- Folded wings -->
+              <path d="M8.3 14.3 C10.6 16.6 11.2 20.5 10.6 24.3" />
+              <path d="M23.7 14.3 C21.4 16.6 20.8 20.5 21.4 24.3" />
+              <!-- Iconic twin facial discs -->
+              <circle cx="12" cy="11.5" r="3.6" />
+              <circle cx="20" cy="11.5" r="3.6" />
+              <!-- Closed sleeping eyes -->
+              <path d="M10.2 11.4 Q12 13.2 13.8 11.4" />
+              <path d="M18.2 11.4 Q20 13.2 21.8 11.4" />
+              <!-- Beak -->
+              <path d="M14.8 13.3 L16 15.5 L17.2 13.3 Z" />
+              <!-- Chest feathers & feet -->
+              <path d="M14 19.5 Q16 20.8 18 19.5" />
+              <path d="M14.6 22.5 Q16 23.6 17.4 22.5" />
+              <path d="M12.5 27.1 V29 M11.2 29 H13.8" />
+              <path d="M19.5 27.1 V29 M18.2 29 H20.8" />
+            </svg>
+            <!-- Awake Owl (shown in Dark Mode) -->
+            <svg
+              class="owl-icon owl-awake"
+              viewBox="0 0 32 32"
+              width="32"
+              height="32"
+              fill="none"
+              stroke="#ffffff"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <!-- Ear tufts & head/body contour -->
+              <path d="M8 4.5 L11.5 6.8 Q16 5.8 20.5 6.8 L24 4.5" />
+              <path d="M8 4.5 C6.2 8 6.5 11.5 8 13.5 C5.8 17 6.3 23 10.5 26.4 C12.8 27.6 19.2 27.6 21.5 26.4 C25.7 23 26.2 17 24 13.5 C25.5 11.5 25.8 8 24 4.5" />
+              <!-- Folded wings -->
+              <path d="M8.3 14.3 C10.6 16.6 11.2 20.5 10.6 24.3" />
+              <path d="M23.7 14.3 C21.4 16.6 20.8 20.5 21.4 24.3" />
+              <!-- Iconic twin facial discs -->
+              <circle cx="12" cy="11.5" r="3.6" />
+              <circle cx="20" cy="11.5" r="3.6" />
+              <!-- Wide-awake eyes -->
+              <circle cx="12" cy="11.5" r="1.35" fill="#ffffff" stroke="none" />
+              <circle cx="20" cy="11.5" r="1.35" fill="#ffffff" stroke="none" />
+              <!-- Beak -->
+              <path d="M14.8 13.3 L16 15.5 L17.2 13.3 Z" />
+              <!-- Chest feathers & feet -->
+              <path d="M14 19.5 Q16 20.8 18 19.5" />
+              <path d="M14.6 22.5 Q16 23.6 17.4 22.5" />
+              <path d="M12.5 27.1 V29 M11.2 29 H13.8" />
+              <path d="M19.5 27.1 V29 M18.2 29 H20.8" />
+            </svg>
+          </button>
+        </nav>
+      </div>
+
+      <!-- Filter & Search Menu Bar -->
+      <div class="menu-bar" role="search">
+        <div class="status-tabs" role="tablist" aria-label="Filter by Lost or Found">
+          <button type="button" class="tab-btn active" data-status="all" role="tab" aria-selected="true">
+            All Items
+          </button>
+          <button type="button" class="tab-btn" data-status="lost" role="tab" aria-selected="false">
+            Lost
+          </button>
+          <button type="button" class="tab-btn" data-status="found" role="tab" aria-selected="false">
+            Found
+          </button>
+        </div>
+
+        <div class="menu-controls">
+          <label class="control-group">
+            <span class="sr-only">Filter by category</span>
+            <select id="categoryFilter" aria-label="Filter by category">
+              <option value="all">All Categories</option>
+              <option value="ID Cards &amp; Documents">ID Cards &amp; Documents</option>
+              <option value="Keys &amp; Wallets">Keys &amp; Wallets</option>
+              <option value="Electronics &amp; Calculators">Electronics &amp; Calculators</option>
+              <option value="Bottles &amp; Lunchboxes">Bottles &amp; Lunchboxes</option>
+              <option value="Books &amp; Stationery">Books &amp; Stationery</option>
+              <option value="Clothing &amp; Accessories">Clothing &amp; Accessories</option>
+              <option value="Other">Other</option>
+            </select>
+          </label>
+
+          <label class="search-box">
+            <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" />
+              <path d="m20 20-3.5-3.5" />
+            </svg>
+            <input
+              type="search"
+              id="searchInput"
+              placeholder="Search items, rooms, colors (e.g. blue bottle, ID card)..."
+              autocomplete="off"
+            />
+          </label>
+        </div>
+      </div>
+
+      <!-- Quick Location Hotspot Pills -->
+      <div class="zone-pills-row" id="zoneFilterBar" role="group" aria-label="Quick location hotspots">
+        <span class="zone-row-label">📍 Hotspots:</span>
+        <button type="button" class="zone-pill active" data-zone="all">All Zones</button>
+        <button type="button" class="zone-pill" data-zone="library">Library</button>
+        <button type="button" class="zone-pill" data-zone="science">Science Wing</button>
+        <button type="button" class="zone-pill" data-zone="gym">Gym / Court</button>
+        <button type="button" class="zone-pill" data-zone="auditorium">Auditorium</button>
+        <button type="button" class="zone-pill" data-zone="cafeteria">Cafeteria</button>
+        <button type="button" class="zone-pill" data-zone="classrooms">Classrooms</button>
+      </div>
+    </header>
+
+    <!-- Helpful Classroom Tip Banner -->
+    <div class="classroom-banner">
+      <p>
+        <strong>Tip:</strong> Hover over any item's short description to peek at the
+        <strong>full description &amp; owner's message</strong>. Click the button on the right to report it found, claim it, or message anonymously — no phone numbers or emails are shown publicly.
+      </p>
+    </div>
+
+    <!-- Main Priority-Based Board -->
+    <main id="boardContainer" class="board-container" aria-live="polite"></main>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- Post Lost / Found Item Modal -->
+  <div class="modal-backdrop" id="postModalBackdrop" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="postModalTitle">
+      <div class="modal-header">
+        <div>
+          <span class="modal-kicker">Classroom Notice</span>
+          <h2 id="postModalTitle">Post a Lost or Found Item</h2>
+        </div>
+        <button type="button" class="icon-close" data-close-modal="postModalBackdrop" aria-label="Close modal">&times;</button>
+      </div>
+
+      <form id="postForm" class="modal-body form-grid">
+        <div class="full-span">
+          <span class="field-label">Listing Type</span>
+          <div class="segmented-control">
+            <label class="seg-option">
+              <input type="radio" name="listingType" value="lost" checked />
+              <span>I Lost Something</span>
+            </label>
+            <label class="seg-option">
+              <input type="radio" name="listingType" value="found" />
+              <span>I Found Something</span>
+            </label>
+          </div>
+        </div>
+
+        <label class="field">
+          <span class="field-label">Item Name *</span>
+          <input type="text" id="itemName" required maxlength="60" placeholder="e.g. Student ID Card, Blue Bottle" />
+        </label>
+
+        <label class="field">
+          <span class="field-label">Category *</span>
+          <select id="itemCategory" required>
+            <option value="ID Cards &amp; Documents">ID Cards &amp; Documents (Urgent)</option>
+            <option value="Keys &amp; Wallets">Keys &amp; Wallets (Urgent)</option>
+            <option value="Electronics &amp; Calculators">Electronics &amp; Calculators (Medium)</option>
+            <option value="Bottles &amp; Lunchboxes">Bottles &amp; Lunchboxes (Everyday)</option>
+            <option value="Books &amp; Stationery">Books &amp; Stationery (Everyday)</option>
+            <option value="Clothing &amp; Accessories">Clothing &amp; Accessories (Everyday)</option>
+            <option value="Other">Other (Everyday)</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span class="field-label">Priority Level</span>
+          <select id="itemPriority">
+            <option value="1">Urgent — Identity Cards, Keys &amp; Wallets</option>
+            <option value="2">Medium — Electronics &amp; Calculators</option>
+            <option value="3">Everyday — Bottles, Books &amp; Stationery</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span class="field-label">Where (Location) *</span>
+          <input type="text" id="itemWhere" required maxlength="60" placeholder="e.g. Room 204, Science Lab, Cafeteria" />
+        </label>
+
+        <label class="field">
+          <span class="field-label">When *</span>
+          <input type="text" id="itemWhen" required maxlength="45" placeholder="e.g. Today, Lunch Break (1:15 PM)" />
+        </label>
+
+        <label class="field">
+          <span class="field-label">Handover Preference *</span>
+          <select id="handoverPreference" required>
+            <option value="personal">Want it personally handed over</option>
+            <option value="office">Drop at School Front Desk / Staffroom</option>
+            <option value="message">Coordinate via anonymous in-app message</option>
+          </select>
+        </label>
+
+        <label class="field full-span">
+          <span class="field-label">Short Description (Shown on main board) *</span>
+          <input
+            type="text"
+            id="shortDesc"
+            required
+            maxlength="105"
+            placeholder="Brief 1-line summary (e.g. Clear plastic bottle with star stickers)"
+          />
+        </label>
+
+        <label class="field full-span">
+          <span class="field-label">Full Description (Shown when cursor hovers &amp; in details) *</span>
+          <textarea
+            id="fullDesc"
+            rows="3"
+            required
+            maxlength="360"
+            placeholder="Describe distinguishing marks, color, brand, or contents without sharing private numbers..."
+          ></textarea>
+        </label>
+
+        <label class="field full-span">
+          <span class="field-label">Message from Owner / Finder (Shown on hover &amp; details)</span>
+          <textarea
+            id="ownerMessage"
+            rows="2"
+            maxlength="240"
+            placeholder="e.g. Please hand this to me personally outside Room 204 after 4th period, or message me here!"
+          ></textarea>
+        </label>
+
+        <div class="field full-span verify-setup-box" id="verifyFieldsGroup" hidden>
+          <span class="privacy-badge">Proof of Ownership (Optional • Recommended for Found Items)</span>
+          <p class="verify-setup-hint">
+            Add a secret question only the real owner knows. Once they answer it, a <strong>4-digit Handover PIN</strong> is generated for safe pickup!
+          </p>
+          <div class="form-grid">
+            <label class="field">
+              <span class="field-label">Verification Question</span>
+              <input
+                type="text"
+                id="verifyQuestionInput"
+                maxlength="90"
+                placeholder="e.g. What sticker is on the keychain tag?"
+              />
+            </label>
+            <label class="field">
+              <span class="field-label">Secret Answer</span>
+              <input
+                type="text"
+                id="verifyAnswerInput"
+                maxlength="50"
+                placeholder="e.g. Smiley star / Blue moon"
+              />
+            </label>
+          </div>
+        </div>
+
+        <div class="field full-span privacy-box">
+          <span class="privacy-badge">Anonymous Posting Enabled</span>
+          <p>
+            Your listing is posted <strong>anonymously</strong> with no phone number or email shown publicly.
+            Finders and owners connect safely using the built-in anonymous message box.
+          </p>
+        </div>
+
+        <div class="field full-span">
+          <span class="field-label">Photo Upload (Optional)</span>
+          <div class="photo-upload-row">
+            <label for="itemPhoto" class="photo-dropzone" id="photoDropzone">
+              <input type="file" id="itemPhoto" accept="image/*" class="sr-only" />
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+                <circle cx="12" cy="13" r="4" />
+              </svg>
+              <span class="dropzone-text">
+                <strong>Click or drag &amp; drop a photo</strong>
+                <small>PNG, JPG, or WebP — helps match items faster</small>
+              </span>
+            </label>
+            <div id="photoPreviewWrap" class="photo-preview-wrap" hidden>
+              <img id="photoPreviewImg" alt="Uploaded item preview" />
+              <div class="photo-preview-meta">
+                <strong id="photoFileName">Photo ready</strong>
+                <button type="button" class="btn-link" id="clearPhotoBtn">Remove photo</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer full-span">
+          <button type="button" class="btn btn-secondary" data-close-modal="postModalBackdrop">Cancel</button>
+          <button type="submit" class="btn btn-primary">Pin to Classroom Board</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Item Detail & Anonymous Connect / Report Found Modal -->
+  <div class="modal-backdrop" id="detailModalBackdrop" hidden>
+    <div class="modal modal-wide" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+      <div class="modal-header">
+        <div class="detail-header-badges">
+          <span id="detailTypeBadge" class="badge"></span>
+          <span id="detailPriorityBadge" class="badge badge-priority"></span>
+          <span id="detailAnonBadge" class="badge badge-anon">Posted Anonymously</span>
+        </div>
+        <button type="button" class="icon-close" data-close-modal="detailModalBackdrop" aria-label="Close modal">&times;</button>
+      </div>
+
+      <div class="modal-body detail-layout">
+        <div class="detail-main">
+          <h2 id="detailTitle"></h2>
+          <p class="detail-meta" id="detailMeta"></p>
+
+          <div id="detailPhotoBox" class="detail-photo-box" hidden>
+            <img id="detailPhotoImg" alt="Item photo" />
+          </div>
+
+          <div class="detail-section">
+            <h3>Full Description</h3>
+            <p id="detailFullDesc"></p>
+          </div>
+
+          <div class="detail-section owner-note-card">
+            <div class="owner-note-header">
+              <h3>Owner / Handover Details</h3>
+              <span id="detailHandoverPill" class="handover-pill"></span>
+            </div>
+            <p id="detailOwnerMessage"></p>
+          </div>
+
+          <!-- Auto-Suggested Match Section -->
+          <div id="detailMatchBox" class="match-alert" hidden>
+            <div class="match-alert-title">Possible Match Found on Board!</div>
+            <div id="detailMatchList" class="match-list"></div>
+          </div>
+
+          <div class="detail-actions-row">
+            <button type="button" class="btn btn-returned" id="markReturnedBtn">
+              ✓ Mark as Returned (Remove from Board)
+            </button>
+          </div>
+        </div>
+
+        <!-- Anonymous Connect / Report Found Panel -->
+        <aside class="connect-panel" aria-label="Connect anonymously">
+          <h3 id="connectHeading">Report Found &amp; Message Anonymously</h3>
+          <p class="connect-subtext">
+            No phone numbers or emails are shared. Leave a note to coordinate handover safely.
+          </p>
+
+          <!-- Proof of Ownership Challenge + 4-Digit Handover PIN -->
+          <div id="ownershipChallengeBox" class="ownership-box" hidden>
+            <div class="ownership-head">
+              <span class="ownership-badge">🔐 Proof of Ownership Check</span>
+            </div>
+            <p class="ownership-question" id="ownershipQuestionText"></p>
+            <div id="ownershipFormRow" class="ownership-form-row">
+              <input
+                type="text"
+                id="ownershipAnswerInput"
+                maxlength="60"
+                placeholder="Type your answer to unlock Handover PIN..."
+                autocomplete="off"
+              />
+              <button type="button" class="btn btn-primary" id="verifyOwnershipBtn">Verify</button>
+            </div>
+            <p id="ownershipFeedback" class="ownership-feedback" hidden></p>
+            <div id="ownershipPinCard" class="pin-card" hidden>
+              <span class="pin-label">Verified! 4-Digit Handover PIN</span>
+              <strong class="pin-code" id="ownershipPinValue">PIN #0000</strong>
+              <small>Show this PIN at the Front Desk / Staffroom or in-person handover to confirm ownership.</small>
+            </div>
+          </div>
+
+          <div id="messageThread" class="message-thread" aria-live="polite"></div>
+
+          <form id="connectForm" class="connect-form">
+            <label class="field">
+              <span class="field-label">Your Label (Optional — stays anonymous)</span>
+              <input
+                type="text"
+                id="senderLabel"
+                maxlength="35"
+                placeholder="e.g. Anonymous, Class 9A Student"
+              />
+            </label>
+
+            <label class="field" id="foundWhereField">
+              <span class="field-label">Where did you find / leave it?</span>
+              <input
+                type="text"
+                id="foundWhereInput"
+                maxlength="70"
+                placeholder="e.g. Holding it near Library desk / Left at Reception"
+              />
+            </label>
+
+            <label class="field">
+              <span class="field-label">Message *</span>
+              <textarea
+                id="connectMessage"
+                rows="3"
+                required
+                maxlength="240"
+                placeholder="Write a helpful note (e.g. I found your ID card! Can hand it over at break...)"
+              ></textarea>
+            </label>
+
+            <div class="field">
+              <span class="field-label">Attach a Photo (Optional)</span>
+              <label for="connectPhoto" class="photo-dropzone photo-dropzone-compact" id="connectPhotoDropzone">
+                <input type="file" id="connectPhoto" accept="image/*" class="sr-only" />
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+                  <circle cx="12" cy="13" r="4" />
+                </svg>
+                <span class="dropzone-text">
+                  <strong>Upload photo of item</strong>
+                </span>
+              </label>
+              <div id="connectPhotoPreviewWrap" class="photo-preview-wrap" hidden>
+                <img id="connectPhotoPreviewImg" alt="Attached reply photo preview" />
+                <div class="photo-preview-meta">
+                  <strong id="connectPhotoFileName">Photo attached</strong>
+                  <button type="button" class="btn-link" id="clearConnectPhotoBtn">Remove</button>
+                </div>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block" id="connectSubmitBtn">
+              Report as Found &amp; Send Message
+            </button>
+          </form>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <!-- Returned Items Archive Modal -->
+  <div class="modal-backdrop" id="returnedModalBackdrop" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="returnedModalTitle">
+      <div class="modal-header">
+        <div>
+          <span class="modal-kicker">Classroom Success Log</span>
+          <h2 id="returnedModalTitle">Returned Items Archive</h2>
+        </div>
+        <button type="button" class="icon-close" data-close-modal="returnedModalBackdrop" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p class="returned-intro">
+          Items marked as <strong>Returned</strong> leave the active board and are recorded here.
+        </p>
+        <div id="returnedList" class="returned-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Photo Click-to-Zoom Lightbox Modal -->
+  <div class="modal-backdrop" id="zoomModalBackdrop" hidden>
+    <div class="modal modal-zoom" role="dialog" aria-modal="true" aria-labelledby="zoomModalTitle">
+      <div class="modal-header">
+        <div>
+          <span class="modal-kicker">Item Photo</span>
+          <h2 id="zoomModalTitle">Photo Preview</h2>
+        </div>
+        <button type="button" class="icon-close" data-close-modal="zoomModalBackdrop" aria-label="Close photo preview">&times;</button>
+      </div>
+      <div class="modal-body zoom-body">
+        <img id="zoomModalImg" alt="Zoomed item photo" />
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
